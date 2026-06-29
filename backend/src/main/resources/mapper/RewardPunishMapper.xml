@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.student.mapper.RewardPunishMapper">
+    <insert id="insert">
+        INSERT INTO reward_punish (student_id, type, content, record_date)
+        VALUES (#{studentId}, #{type}, #{content}, #{recordDate})
+    </insert>
+    <select id="selectByStudentId" resultType="com.student.entity.RewardPunish">
+        SELECT * FROM reward_punish WHERE student_id = #{studentId}
+    </select>
+    <select id="selectByStudentIdWithInfo" resultType="com.student.entity.RewardPunishVO">
+        SELECT rp.id, rp.student_id, s.name AS student_name,
+               c.name AS class_name, rp.type, rp.content, rp.record_date
+        FROM reward_punish rp
+        JOIN student s ON rp.student_id = s.id
+        LEFT JOIN clazz c ON s.class_id = c.id
+        WHERE rp.student_id = #{studentId}
+    </select>
+    <delete id="deleteByStudentId">
+        DELETE FROM reward_punish WHERE student_id = #{studentId}
+    </delete>
+</mapper>

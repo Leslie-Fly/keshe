@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.student.mapper.StudentMapper">
+
+    <insert id="insert">
+        INSERT INTO student (id, name, gender, birthday, class_id)
+        VALUES (#{id}, #{name}, #{gender}, #{birthday}, #{classId})
+    </insert>
+
+    <update id="update">
+        UPDATE student
+        SET name = #{name}, gender = #{gender}, birthday = #{birthday}, class_id = #{classId}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="delete">
+        DELETE FROM student WHERE id = #{id}
+    </delete>
+
+    <select id="selectById" resultType="com.student.entity.Student">
+        SELECT * FROM student WHERE id = #{id}
+    </select>
+
+    <!-- (5) 查询视图 -->
+    <select id="selectAllFromView" resultType="com.student.entity.StudentVO">
+        SELECT * FROM v_student_info
+    </select>
+
+    <!-- (6) 调用存储过程 -->
+    <select id="countGenderByProcedure" resultType="map" statementType="CALLABLE">
+        { CALL sp_count_student_gender() }
+    </select>
+
+</mapper>

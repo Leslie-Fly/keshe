@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.student.mapper.GradeMapper">
+    <insert id="insert">
+        INSERT INTO grade (student_id, course_id, score)
+        VALUES (#{studentId}, #{courseId}, #{score})
+    </insert>
+    <select id="selectByStudentId" resultType="com.student.entity.Grade">
+        SELECT * FROM grade WHERE student_id = #{studentId}
+    </select>
+    <select id="selectByStudentIdWithInfo" resultType="com.student.entity.GradeVO">
+        SELECT g.id, g.student_id, s.name AS student_name,
+               c.name AS class_name, g.course_id, g.score
+        FROM grade g
+        JOIN student s ON g.student_id = s.id
+        LEFT JOIN clazz c ON s.class_id = c.id
+        WHERE g.student_id = #{studentId}
+    </select>
+    <update id="update">
+        UPDATE grade SET score = #{score}
+        WHERE student_id = #{studentId} AND course_id = #{courseId}
+    </update>
+    <delete id="deleteByStudentId">
+        DELETE FROM grade WHERE student_id = #{studentId}
+    </delete>
+</mapper>

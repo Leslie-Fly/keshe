@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.student.mapper.BasicInfoMapper">
+
+    <insert id="insertDept">
+        INSERT INTO department (name, description) VALUES (#{name}, #{description})
+    </insert>
+    <select id="selectAllDepts" resultType="com.student.entity.Department">
+        SELECT * FROM department
+    </select>
+    <delete id="deleteDept">
+        DELETE FROM department WHERE id = #{id}
+    </delete>
+
+    <insert id="insertMajor">
+        INSERT INTO major (name, dept_id) VALUES (#{name}, #{deptId})
+    </insert>
+    <select id="selectAllMajors" resultType="com.student.entity.Major">
+        SELECT * FROM major
+    </select>
+    <delete id="deleteMajor">
+        DELETE FROM major WHERE id = #{id}
+    </delete>
+
+    <insert id="insertClazz">
+        INSERT INTO clazz (name, major_id) VALUES (#{name}, #{majorId})
+    </insert>
+    <select id="selectAllClazzes" resultType="com.student.entity.Clazz">
+        SELECT * FROM clazz
+    </select>
+    <delete id="deleteClazz">
+        DELETE FROM clazz WHERE id = #{id}
+    </delete>
+
+</mapper>
